@@ -1,1 +1,69 @@
-
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Donar</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet">
+  <style>
+    .dn-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      text-align: center;
+      padding: 40px 20px;
+      gap: 20px;
+    }
+    .dn-icon {
+      font-size: 4rem;
+      color: #e63946;
+      font-variation-settings: 'FILL' 0, 'wght' 400;
+    }
+    .dn-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .dn-text {
+      font-size: 0.9rem;
+      color: #999;
+      line-height: 1.7;
+      max-width: 400px;
+    }
+    .dn-btn {
+      margin-top: 20px;
+      padding: 14px 40px;
+      background: linear-gradient(135deg, #e63946, #ff4d5a);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 20px rgba(230, 57, 70, 0.3);
+    }
+    .dn-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(230, 57, 70, 0.4);
+    }
+    .dn-btn:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+  <div class="dn-container">
+    <span class="material-symbols-outlined dn-icon">favorite</span>
+    <h2 class="dn-title">Apoya el Proyecto</h2>
+    <p class="dn-text">
+      Tu donación nos ayuda a mantener y mejorar esta plataforma. 
+      Cada aporte cuenta para seguir ofreciendo contenido de calidad.
+    </p>
+    <button class="dn-btn">Donar Ahora</button>
+  </div>
+</body>
+</html>

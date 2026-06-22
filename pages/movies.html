@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Películas</title>
+  <style>
+    .mv-container { padding: 0; font-family: 'Inter', sans-serif; }
+
+    .mv-player-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #141414, #1e1e1e);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 20px;
+      border: 1px solid #2a2a2a;
+    }
+    .mv-player-wrap video,
+    .mv-player-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .mv-player-empty {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #141414, #1e1e1e);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #2a2a2a;
+    }
+    .mv-player-empty .material-symbols-outlined {
+      font-size: 3.5rem;
+      color: #555;
+      font-variation-settings: 'FILL' 0, 'wght' 400;
+    }
+    .mv-player-empty p {
+      font-size: 0.9rem;
+      color: #999;
+      font-weight: 500;
+    }
+
+    .mv-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mv-tabs::-webkit-scrollbar { display: none; }
+
+    .mv-tab {
+      padding: 8px 16px;
+      background: #1e1e1e;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      color: #999;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mv-tab.active {
+      background: #e63946;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(230, 57, 70, 0.3);
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 480px) {
+      .mv-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .mv-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+    }
+    .mv-card:hover { transform: translateY(-4px); }
+    .mv-card.active-movie {
+      border-color: #e63946;
+      box-shadow: 0 0 20px rgba(230,57,70,0.2);
+    }
+
+    .mv-poster {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mv-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px;
+    }
+
+    .mv-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .mv-year {
+      font-size: 0.75rem;
+      color: #999;
+    }
+
+    .mv-fav {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      backdrop-filter: blur(4px);
+      transition: all 0.15s ease;
+      z-index: 2;
+    }
+    .mv-fav:hover { transform: scale(1.1); }
+    .mv-fav.active { color: #ffd700; }
+    .mv-fav .material-symbols-outlined {
+      font-size: 1.1rem;
+      font-variation-settings: 'FILL' 0, 'wght' 400;
+      transition: font-variation-settings 0.15s ease;
+    }
+    .mv-fav.active .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 400;
+    }
+
+    .mv-options-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #141414;
+  border-radius: 28px 28px 0 0;
+  padding: 24px 20px;
+  z-index: 300;
+  border: 1px solid #2a2a2a;
+  border-bottom: none;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: none; /* ← AGREGAR ESTA LÍNEA */
+}
+    .mv-options-sheet.open {
+  transform: translateY(0);
+  display: block; /* ← AGREGAR ESTA LÍNEA */
+}
+    .mv-options-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .mv-options-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .mv-options-close {
+      background: transparent;
+      border: none;
+      color: #999;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .mv-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mv-opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mv-opt-btn:hover {
+      border-color: #e63946;
+      background: rgba(230,57,70,0.05);
+    }
+    .mv-opt-btn.active-opt {
+      border-color: #e63946;
+      background: rgba(230,57,70,0.1);
+    }
+    .mv-opt-badge {
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      background: #e63946;
+      color: white;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .mv-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 250;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .mv-backdrop.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .mv-loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      gap: 12px;
+      color: #999;
+      grid-column: 1 / -1;
+    }
+    .mv-loader .material-symbols-outlined {
+      font-size: 2.5rem;
+      color: #e63946;
+      animation: mv-spin 1s linear infinite;
+    }
+    @keyframes mv-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .mv-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      gap: 12px;
+      color: #555;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+    .mv-empty .material-symbols-outlined { font-size: 3rem; }
+  </style>
+</head>
+<body class="mv-container">
+
+  <div id="mv-player" class="mv-player-empty">
+    <span class="material-symbols-outlined">movie</span>
+    <p>Selecciona una película para reproducir</p>
+  </div>
+
+  <div class="mv-tabs" id="mv-tabs">
+    <button class="mv-tab active" data-filter="all">Todas</button>
+    <button class="mv-tab" data-filter="favs">
+      <span class="material-symbols-outlined" style="font-size:0.9rem; vertical-align:middle; margin-right:4px;">star</span>
+      Favoritos
+    </button>
+  </div>
+
+  <div id="mv-grid" class="mv-grid">
+    <div class="mv-loader">
+      <span class="material-symbols-outlined">progress_activity</span>
+      <span>Cargando películas...</span>
+    </div>
+  </div>
+
+  <div class="mv-backdrop" id="mv-backdrop"></div>
+
+  <div class="mv-options-sheet" id="mv-options-sheet">
+    <div class="mv-options-header">
+      <h3 class="mv-options-title" id="mv-options-title">Opciones</h3>
+      <button class="mv-options-close" id="mv-options-close">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="mv-options-list" id="mv-options-list"></div>
+  </div>
+
+</body>
+</html>

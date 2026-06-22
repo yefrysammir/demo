@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Canales</title>
+  <style>
+    .ch-container { padding: 0; font-family: 'Inter', sans-serif; }
+
+    .ch-player-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #141414, #1e1e1e);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 20px;
+      border: 1px solid #2a2a2a;
+    }
+    .ch-player-wrap video,
+    .ch-player-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .ch-player-empty {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #141414, #1e1e1e);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #2a2a2a;
+    }
+    .ch-player-empty .material-symbols-outlined {
+      font-size: 3.5rem;
+      color: #555;
+      font-variation-settings: 'FILL' 0, 'wght' 400;
+    }
+    .ch-player-empty p {
+      font-size: 0.9rem;
+      color: #999;
+      font-weight: 500;
+    }
+
+    .ch-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ch-tabs::-webkit-scrollbar { display: none; }
+
+    .ch-tab {
+      padding: 8px 16px;
+      background: #1e1e1e;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      color: #999;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ch-tab.active {
+      background: #e63946;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(230, 57, 70, 0.3);
+    }
+
+    .ch-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .ch-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #1a1a1a;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #2a2a2a;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+    .ch-item:hover { border-color: rgba(255,255,255,0.1); }
+    .ch-item.active-channel {
+      border-color: #e63946;
+      background: linear-gradient(90deg, #1a1a1a, rgba(230,57,70,0.08));
+    }
+
+    .ch-fav {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: #555;
+      transition: color 0.15s ease, transform 0.15s ease;
+      flex-shrink: 0;
+    }
+    .ch-fav:hover { transform: scale(1.15); }
+    .ch-fav.active { color: #ffd700; }
+    .ch-fav .material-symbols-outlined {
+      font-size: 1.4rem;
+      font-variation-settings: 'FILL' 0, 'wght' 400;
+      transition: font-variation-settings 0.15s ease;
+    }
+    .ch-fav.active .material-symbols-outlined {
+      font-variation-settings: 'FILL' 1, 'wght' 400;
+    }
+
+    .ch-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #2a2a2a;
+    }
+
+    .ch-info { flex: 1; min-width: 0; }
+    .ch-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ch-number {
+      font-size: 0.75rem;
+      color: #999;
+      font-weight: 500;
+    }
+
+    .ch-count {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: #999;
+      font-weight: 600;
+      background: #1e1e1e;
+      padding: 4px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .ch-options {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      background: #141414;
+      border-radius: 0 0 14px 14px;
+      margin-top: -6px;
+      margin-bottom: 8px;
+      border: 1px solid #2a2a2a;
+      border-top: none;
+    }
+    .ch-options.open { display: flex; }
+
+    .ch-opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .ch-opt-btn:hover {
+      border-color: #e63946;
+      background: rgba(230,57,70,0.05);
+    }
+    .ch-opt-btn.active-opt {
+      border-color: #e63946;
+      background: rgba(230,57,70,0.1);
+    }
+    .ch-opt-badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      background: #e63946;
+      color: white;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .ch-loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      gap: 12px;
+      color: #999;
+    }
+    .ch-loader .material-symbols-outlined {
+      font-size: 2.5rem;
+      color: #e63946;
+      animation: ch-spin 1s linear infinite;
+    }
+    @keyframes ch-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .ch-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      gap: 12px;
+      color: #555;
+      text-align: center;
+    }
+    .ch-empty .material-symbols-outlined { font-size: 3rem; }
+  </style>
+</head>
+<body class="ch-container">
+
+  <div id="ch-player" class="ch-player-empty">
+    <span class="material-symbols-outlined">live_tv</span>
+    <p>Esperando selección...</p>
+  </div>
+
+  <div class="ch-tabs" id="ch-tabs">
+    <button class="ch-tab active" data-filter="all">Todos</button>
+    <button class="ch-tab" data-filter="favs">
+      <span class="material-symbols-outlined" style="font-size:0.9rem; vertical-align:middle; margin-right:4px;">star</span>
+      Favoritos
+    </button>
+  </div>
+
+  <div id="ch-list" class="ch-list">
+    <div class="ch-loader">
+      <span class="material-symbols-outlined">progress_activity</span>
+      <span>Cargando canales...</span>
+    </div>
+  </div>
+
+</body>
+</html>
