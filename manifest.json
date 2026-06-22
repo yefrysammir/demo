@@ -1,0 +1,14 @@
+{
+  "name": "FIFA World Cup 2026",
+  "short_name": "FIFA 2026",
+  "description": "Copa Mundial de la FIFA 2026 - App Oficial",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/FIFA_2026_logo.svg/192px-FIFA_2026_logo.svg.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/FIFA_2026_logo.svg/512px-FIFA_2026_logo.svg.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
