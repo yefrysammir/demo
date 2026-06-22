@@ -1,0 +1,88 @@
+[
+  {
+    "id": "espn",
+    "name": "ESPN",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_logo.svg/120px-ESPN_logo.svg.png",
+    "options": [
+      { "name": "HD Principal", "url": "https://treams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" },
+      { "name": "SD Backup", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "SD" }
+    ]
+  },
+  {
+    "id": "foxsports",
+    "name": "Fox Sports",
+    "logo": "https://via.placeholder.com/100/1a1a1a/FFFFFF?text=FS",
+    "options": [
+      { "name": "HD Principal", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" }
+    ]
+  },
+  {
+    "id": "hbo",
+    "name": "HBO",
+    "logo": "https://via.placeholder.com/100/1a1a1a/FFFFFF?text=HBO",
+    "options": [
+      { "name": "HD Principal", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" },
+      { "name": "HD Backup", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" }
+    ]
+  },
+  {
+    "id": "tnt",
+    "name": "TNT",
+    "logo": "https://via.placeholder.com/100/1a1a1a/FFFFFF?text=TNT",
+    "options": [
+      { "name": "HD Principal", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" }
+    ]
+  },
+  {
+    "id": "discovery",
+    "name": "Discovery",
+    "logo": "https://via.placeholder.com/100/1a1a1a/FFFFFF?text=DISC",
+    "options": [
+      { "name": "HD Principal", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" },
+      { "name": "SD Backup", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "SD" }
+    ]
+  },
+  {
+    "id": "cartoon",
+    "name": "Cartoon Network",
+    "logo": "https://via.placeholder.com/100/1a1a1a/FFFFFF?text=CN",
+    "options": [
+      { "name": "HD Principal", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" }
+    ]
+  },
+  {
+    "id": "natgeo",
+    "name": "National Geographic",
+    "logo": "https://via.placeholder.com/100/1a1a1a/FFFFFF?text=NG",
+    "options": [
+      { "name": "HD Principal", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" },
+      { "name": "HD Backup", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" },
+      { "name": "SD Alternativa", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "SD" }
+    ]
+  },
+  {
+    "id": "espn2",
+    "name": "ESPN 2",
+    "logo": "https://via.placeholder.com/100/1a1a1a/FFFFFF?text=ESPN2",
+    "options": [
+      { "name": "HD Principal", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" }
+    ]
+  },
+  {
+    "id": "history",
+    "name": "History Channel",
+    "logo": "https://via.placeholder.com/100/1a1a1a/FFFFFF?text=HIST",
+    "options": [
+      { "name": "HD Principal", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" },
+      { "name": "SD Backup", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "SD" }
+    ]
+  },
+  {
+    "id": "mtv",
+    "name": "MTV",
+    "logo": "https://via.placeholder.com/100/1a1a1a/FFFFFF?text=MTV",
+    "options": [
+      { "name": "HD Principal", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", "quality": "HD" }
+    ]
+  }
+]
